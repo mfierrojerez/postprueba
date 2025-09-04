@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo API con Postman</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f3f4f6; }
+    h1 { color: #1e3a8a; }
+    #posts { display: grid; gap: 10px; }
+    .post {
+      background: white; padding: 15px; border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .post h3 { margin: 0 0 8px; }
+  </style>
+</head>
+<body>
+  <h1>📌 Posts desde API</h1>
+  <button onclick="cargarPosts()">Cargar Posts</button>
+  <div id="posts"></div>
+
+  <script>
+    async function cargarPosts() {
+      const contenedor = document.getElementById("posts");
+      contenedor.innerHTML = "Cargando...";
+      
+      try {
+        // Llamada a la API pública
+        const res = await fetch("https://jsonplaceholder.typicode.com/posts?_limit=5");
+        const data = await res.json();
+
+        // Mostrar en la página
+        contenedor.innerHTML = "";
+        data.forEach(post => {
+          const div = document.createElement("div");
+          div.className = "post";
+          div.innerHTML = `<h3>${post.title}</h3><p>${post.body}</p>`;
+          contenedor.appendChild(div);
+        });
+      } catch (err) {
+        contenedor.innerHTML = "Error cargando datos: " + err;
+      }
+    }
+  </script>
+</body>
+</html>
