@@ -6,12 +6,17 @@
   <style>
     body { font-family: Arial, sans-serif; padding: 20px; background: #f3f4f6; }
     h1 { color: #1e3a8a; }
-    #posts { display: grid; gap: 10px; }
+    #posts { display: grid; gap: 10px; margin-top: 20px; }
     .post {
       background: white; padding: 15px; border-radius: 8px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.1);
     }
     .post h3 { margin: 0 0 8px; }
+    button {
+      background: #1e40af; color: white; border: none; padding: 10px 15px;
+      border-radius: 5px; cursor: pointer; font-size: 14px;
+    }
+    button:hover { background: #2563eb; }
   </style>
 </head>
 <body>
@@ -22,14 +27,12 @@
   <script>
     async function cargarPosts() {
       const contenedor = document.getElementById("posts");
-      contenedor.innerHTML = "Cargando...";
+      contenedor.innerHTML = "⏳ Cargando...";
       
       try {
-        // Llamada a la API pública
         const res = await fetch("https://jsonplaceholder.typicode.com/posts?_limit=5");
         const data = await res.json();
 
-        // Mostrar en la página
         contenedor.innerHTML = "";
         data.forEach(post => {
           const div = document.createElement("div");
@@ -38,9 +41,10 @@
           contenedor.appendChild(div);
         });
       } catch (err) {
-        contenedor.innerHTML = "Error cargando datos: " + err;
+        contenedor.innerHTML = "❌ Error cargando datos: " + err;
       }
     }
   </script>
 </body>
 </html>
+
