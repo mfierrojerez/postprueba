@@ -2,49 +2,58 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Ejemplo API con Postman</title>
+  <title>Cat API Demo</title>
   <style>
-    body { font-family: Arial, sans-serif; padding: 20px; background: #f3f4f6; }
-    h1 { color: #1e3a8a; }
-    #posts { display: grid; gap: 10px; margin-top: 20px; }
-    .post {
-      background: white; padding: 15px; border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px;
+      background: #f9fafb;
     }
-    .post h3 { margin: 0 0 8px; }
+    h1 {
+      color: #1e3a8a;
+    }
     button {
-      background: #1e40af; color: white; border: none; padding: 10px 15px;
-      border-radius: 5px; cursor: pointer; font-size: 14px;
+      background: #2563eb;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 20px;
     }
-    button:hover { background: #2563eb; }
+    button:hover {
+      background: #1d4ed8;
+    }
+    #cat-container img {
+      max-width: 400px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
   </style>
 </head>
 <body>
-  <h1>📌 Posts desde API</h1>
-  <button onclick="cargarPosts()">Cargar Posts</button>
-  <div id="posts"></div>
+  <h1>🐱 Imágenes Aleatorias de Gatitos</h1>
+  <button onclick="cargarGato()">Mostrar un gatito 😺</button>
+  <div id="cat-container">Haz clic en el botón para ver un gatito</div>
 
   <script>
-    async function cargarPosts() {
-      const contenedor = document.getElementById("posts");
-      contenedor.innerHTML = "⏳ Cargando...";
-      
-      try {
-        const res = await fetch("https://jsonplaceholder.typicode.com/posts?_limit=5");
-        const data = await res.json();
+    async function cargarGato() {
+      const contenedor = document.getElementById("cat-container");
+      contenedor.innerHTML = "⏳ Buscando gatito...";
 
-        contenedor.innerHTML = "";
-        data.forEach(post => {
-          const div = document.createElement("div");
-          div.className = "post";
-          div.innerHTML = `<h3>${post.title}</h3><p>${post.body}</p>`;
-          contenedor.appendChild(div);
-        });
+      try {
+        const res = await fetch("https://api.thecatapi.com/v1/images/search");
+        const data = await res.json();
+        const url = data[0].url;
+
+        contenedor.innerHTML = `<img src="${url}" alt="Gatito adorable">`;
       } catch (err) {
-        contenedor.innerHTML = "❌ Error cargando datos: " + err;
+        contenedor.innerHTML = "❌ Error cargando gatito: " + err;
       }
     }
   </script>
 </body>
 </html>
+
 
